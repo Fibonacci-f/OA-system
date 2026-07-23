@@ -1,0 +1,165 @@
+/* ============================================================
+   OA 员工端统一主题（与「通知公告」模块上边栏一致）
+   主色：蓝→紫渐变 linear-gradient(120deg, #5b8def, #7c5cff)
+   仅定义变量与若干可选工具类，不覆盖 Element 默认组件，
+   因此不会影响「报销/请假/通知公告」等未优化模块。
+   ============================================================ */
+:root {
+  --oa-primary: #4a7be0;
+  --oa-purple: #6a4af0;
+  --oa-gradient: linear-gradient(120deg, #4a7be0 0%, #6a4af0 100%);
+  --oa-gradient-soft: linear-gradient(135deg, rgba(74, 123, 224, 0.1), rgba(106, 74, 240, 0.1));
+  --oa-bg: #f5f7fb;
+  --oa-text: #303133;
+  --oa-sub: #909399;
+  --oa-radius: 16px;
+  --oa-shadow: 0 10px 30px rgba(74, 123, 224, 0.2);
+}
+
+/* 通用渐变页面头部（以今日签到上边框为基准：padding 18px 26px） */
+.oa-page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 18px 26px;
+  border-radius: var(--oa-radius);
+  background: var(--oa-gradient);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(74, 123, 224, 0.35);
+}
+.oa-page-header .header-icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
+  font-size: 26px;
+}
+.oa-page-header .page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none;
+  padding: 0;
+  color: #fff;
+}
+.oa-page-header .page-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  opacity: 0.92;
+  border: none;
+  padding: 0;
+}
+
+/* 通用白色卡片 */
+.oa-card {
+  background: #fff;
+  border-radius: var(--oa-radius);
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(31, 35, 80, 0.06);
+}
+
+/* 通用页面背景：与登录页一致的渐变底色 + 模糊气泡 + 网格花纹 */
+.oa-bg {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8f0ff 40%, #eef7ff 100%);
+}
+.oa-bg::before,
+.oa-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+/* 细腻网格花纹 */
+.oa-bg::before {
+  background-image:
+    radial-gradient(rgba(91, 141, 239, 0.12) 1px, transparent 1px),
+    radial-gradient(rgba(124, 92, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+}
+/* 模糊渐变圆 */
+.oa-bg::after {
+  background-image:
+    radial-gradient(circle at 8% -5%, rgba(91, 141, 239, 0.5), transparent 40%),
+    radial-gradient(circle at 100% 105%, rgba(124, 92, 255, 0.45), transparent 40%),
+    radial-gradient(circle at 55% 50%, rgba(255, 154, 205, 0.35), transparent 35%);
+  filter: blur(60px);
+  opacity: 0.7;
+}
+/* 让页面内容浮于背景花纹之上 */
+.oa-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 裸表格在 oa-bg 页面中呈现白色卡片质感 */
+.oa-bg > .el-table {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(31, 35, 80, 0.06);
+}
+
+/* 表格头部统一蓝紫渐变 */
+.oa-bg .el-table th.el-table__cell {
+  background: linear-gradient(120deg, #4a7be0 0%, #6a4af0 100%);
+  color: #fff;
+}
+.oa-bg .el-table th.el-table__cell .cell {
+  font-weight: 600;
+}
+
+/* 管理端通用渐变页面头（与员工端 .oa-page-header 一致） */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 18px 26px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #4a7be0 0%, #6a4af0 100%);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(74, 123, 224, 0.35);
+}
+.admin-header .page-title {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin: 0;
+}
+.admin-header .page-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 通用区块标题（左侧渐变竖条） */
+.oa-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--oa-text);
+}
+.oa-section-title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--oa-gradient);
+}

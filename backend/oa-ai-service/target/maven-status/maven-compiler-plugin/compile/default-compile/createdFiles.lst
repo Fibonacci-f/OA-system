@@ -1,0 +1,7 @@
+com\oa\ai\service\ChatService.class
+com\oa\ai\service\ChatHistoryStore$1.class
+com\oa\ai\service\ChatHistoryStore.class
+com\oa\ai\service\KnowledgeBase.class
+com\oa\ai\config\RedisConfig.class
+com\oa\ai\controller\ChatController.class
+com\oa\ai\AiApplication.class

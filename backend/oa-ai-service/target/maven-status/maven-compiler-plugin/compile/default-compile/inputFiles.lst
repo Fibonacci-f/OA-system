@@ -1,0 +1,6 @@
+d:\shixi2\OA 管理系统\backend\oa-ai-service\src\main\java\com\oa\ai\AiApplication.java
+d:\shixi2\OA 管理系统\backend\oa-ai-service\src\main\java\com\oa\ai\service\KnowledgeBase.java
+d:\shixi2\OA 管理系统\backend\oa-ai-service\src\main\java\com\oa\ai\config\RedisConfig.java
+d:\shixi2\OA 管理系统\backend\oa-ai-service\src\main\java\com\oa\ai\controller\ChatController.java
+d:\shixi2\OA 管理系统\backend\oa-ai-service\src\main\java\com\oa\ai\service\ChatService.java
+d:\shixi2\OA 管理系统\backend\oa-ai-service\src\main\java\com\oa\ai\service\ChatHistoryStore.java
